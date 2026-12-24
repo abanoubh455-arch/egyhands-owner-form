@@ -127,8 +127,10 @@
     }
     var btn=document.getElementById('send'); btn.disabled=true; btn.textContent='بيتبعت...';
     var d=collect(); d.text=asText(d);
-    fetch(endpoint,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)})
-      .then(function(){
+    fetch(endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)})
+      .then(function(r){return r.text();})
+      .then(function(t){
+        if(t!=='ok') throw new Error(t);
         show('ok','وصلتنا إجاباتك. شكرًا! فريق ASCEND هيراجعها ويرجعلك.');
         btn.textContent='اتبعتت ✓';
       })
